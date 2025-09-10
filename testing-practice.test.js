@@ -1,4 +1,10 @@
-import { sum, capitalise, reverseString, calc } from "./testing-practice";
+import {
+  sum,
+  capitalise,
+  reverseString,
+  calc,
+  caesarCipher,
+} from "./testing-practice";
 
 test("adds 1 + 2 to equal 3", () => {
   expect(sum(1, 2)).toBe(3);
@@ -35,6 +41,14 @@ test("calculator", () => {
   expect(calc.multiply(3, 3)).toBe(9);
 });
 
-test.todo("caesarCipher");
+test("caesarCipher", () => {
+  expect(caesarCipher).toBeDefined();
+  expect(caesarCipher("xyz", 3)).toMatch(/abc/);
+  expect(caesarCipher("mr", 3)).toMatch(/pu/);
+  expect(caesarCipher("mr", 4)).toMatch(/qv/);
+  expect(caesarCipher("mr", -1)).toBeNull();
+  // case preservation
+  // punctuation, spaces, numbers unchanged
+});
 
 test.todo("analyzeArray");
