@@ -37,8 +37,8 @@ export function Calculator() {
 }
 
 export function caesarCipher(string, key) {
-  if (key < 0) return null
-  
+  if (key < 0) return null;
+
   const plaintextAlphabet = [
     "a",
     "b",
@@ -73,7 +73,21 @@ export function caesarCipher(string, key) {
 
   let ciphertextAlphabet = getCipher(plaintextAlphabet, modKey);
 
-  return encryption(stringPositions, ciphertextAlphabet)
+  let ciphertext = encryption(stringPositions, ciphertextAlphabet);
+
+  let stringCases = recordStringCases(string);
+
+  return getCiphertextCases(ciphertext, stringCases);
+}
+
+function getPositions(string, plaintextAlphabet) {
+  let stringLowerCase = string.toLowerCase();
+  let stringPositions = [];
+  for (let index = 0; index < string.length; index++) {
+    let position = plaintextAlphabet.indexOf(stringLowerCase.charAt(index));
+    stringPositions.push(position);
+  }
+  return stringPositions;
 }
 
 function getCipher(alphabet, key) {
@@ -85,15 +99,6 @@ function getCipher(alphabet, key) {
   return cipher;
 }
 
-function getPositions(string, plaintextAlphabet) {
-  let stringPositions = [];
-  for (let index = 0; index < string.length; index++) {
-    let position = plaintextAlphabet.indexOf(string.charAt(index));
-    stringPositions.push(position);
-  }
-  return stringPositions;
-}
-
 function encryption(stringPositions, ciphertextAlphabet) {
   let ciphertext = "";
   stringPositions.forEach((element) => {
@@ -102,4 +107,25 @@ function encryption(stringPositions, ciphertextAlphabet) {
   return ciphertext;
 }
 
+function recordStringCases(string) {
+  let stringAllUpperCase = string.toUpperCase();
+  let stringCases = "";
+  for (let index = 0; index < string.length; index++) {
+    if (string.charAt(index) === stringAllUpperCase.charAt(index)) {
+      stringCases += "u";
+    } else {
+      stringCases += "l";
+    }
+  }
+  return stringCases;
+}
 
+function getCiphertextCases(ciphertext, stringCases) {
+  let array = ciphertext.split("");
+  for (let index = 0; index < ciphertext.length; index++) {
+    if (stringCases.charAt(index) === "u") {
+      array[index] = array[index].toUpperCase();
+    }
+  }
+  return array.join("");
+}

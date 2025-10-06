@@ -39,12 +39,11 @@ test("calculator", () => {
 });
 
 test("caesarCipher", () => {
-  expect(caesarCipher).toBeDefined();
   expect(caesarCipher("xyz", 3)).toMatch(/abc/);
   expect(caesarCipher("mr", 3)).toMatch(/pu/);
   expect(caesarCipher("mr", 4)).toMatch(/qv/);
   expect(caesarCipher("mr", -1)).toBeNull();
-  // case preservation
+  expect(caesarCipher("MinE", 3)).toMatch(/PlqH/);
   // punctuation, spaces, numbers unchanged
 });
 
