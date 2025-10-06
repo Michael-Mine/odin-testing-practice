@@ -16,9 +16,7 @@ export function reverseString(string) {
   return string.split("").reverse().join("");
 }
 
-export const calc = Calculator();
-
-function Calculator() {
+export function Calculator() {
   return {
     add: function (num1, num2) {
       return num1 + num2;

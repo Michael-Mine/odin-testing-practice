@@ -2,7 +2,7 @@ import {
   sum,
   capitalise,
   reverseString,
-  calc,
+  Calculator,
   caesarCipher,
 } from "./testing-practice";
 
@@ -26,17 +26,14 @@ test("reverseString", () => {
 });
 
 test("calculator", () => {
-  expect(calc).toBeDefined();
-  expect(calc.add).toBeDefined();
+  const calc = Calculator();
+  
   expect(calc.add(1, 1)).toBe(2);
   expect(calc.add(1, 2)).toBe(3);
-  expect(calc.subtract).toBeDefined();
   expect(calc.subtract(3, 1)).toBe(2);
   expect(calc.subtract(4, 1)).toBe(3);
-  expect(calc.divide).toBeDefined();
   expect(calc.divide(3, 1)).toBe(3);
   expect(calc.divide(10, 2)).toBe(5);
-  expect(calc.multiply).toBeDefined();
   expect(calc.multiply(2, 3)).toBe(6);
   expect(calc.multiply(3, 3)).toBe(9);
 });
