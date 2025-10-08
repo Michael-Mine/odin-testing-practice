@@ -67,6 +67,9 @@ export function caesarCipher(string, key) {
     "y",
     "z",
   ];
+  //clean string at start and add to end?
+  //run string with through with spaces & pun etc
+
   let stringPositions = getPositions(string, plaintextAlphabet);
 
   let modKey = key > 26 ? key % 26 : key;
@@ -84,8 +87,12 @@ function getPositions(string, plaintextAlphabet) {
   let stringLowerCase = string.toLowerCase();
   let stringPositions = [];
   for (let index = 0; index < string.length; index++) {
-    let position = plaintextAlphabet.indexOf(stringLowerCase.charAt(index));
-    stringPositions.push(position);
+    if (plaintextAlphabet.indexOf(stringLowerCase.charAt(index)) > 0) {
+      let position = plaintextAlphabet.indexOf(stringLowerCase.charAt(index));
+      stringPositions.push(position);
+    } else {
+      stringPositions.push(stringLowerCase.at(index));
+    }
   }
   return stringPositions;
 }
@@ -102,7 +109,11 @@ function getCipher(alphabet, key) {
 function encryption(stringPositions, ciphertextAlphabet) {
   let ciphertext = "";
   stringPositions.forEach((element) => {
-    ciphertext += ciphertextAlphabet[element];
+    if (Number.isInteger(element)) {
+      ciphertext += ciphertextAlphabet[element];
+    } else {
+      ciphertext += element;
+    }
   });
   return ciphertext;
 }
@@ -128,4 +139,40 @@ function getCiphertextCases(ciphertext, stringCases) {
     }
   }
   return array.join("");
+}
+
+export function analyzeArray(array) {
+  let average = getAverageArray(array);
+  let min = getMinArray(array);
+  let max = getMaxArray(array);
+  let length = array.length;
+  return { average, min, max, length };
+}
+
+function getAverageArray(array) {
+  let sum = 0;
+  array.forEach((element) => {
+    sum += element;
+  });
+  return sum / array.length;
+}
+
+function getMinArray(array) {
+  let min = array[0];
+  array.forEach((element) => {
+    if (element < min) {
+      min = element;
+    }
+  });
+  return min;
+}
+
+function getMaxArray(array) {
+  let max = array[0];
+  array.forEach((element) => {
+    if (element > max) {
+      max = element;
+    }
+  });
+  return max;
 }

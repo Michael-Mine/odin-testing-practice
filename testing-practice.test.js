@@ -4,6 +4,7 @@ import {
   reverseString,
   Calculator,
   caesarCipher,
+  analyzeArray,
 } from "./testing-practice";
 
 test("adds 1 + 2 to equal 3", () => {
@@ -27,7 +28,7 @@ test("reverseString", () => {
 
 test("calculator", () => {
   const calc = Calculator();
-  
+
   expect(calc.add(1, 1)).toBe(2);
   expect(calc.add(1, 2)).toBe(3);
   expect(calc.subtract(3, 1)).toBe(2);
@@ -44,7 +45,14 @@ test("caesarCipher", () => {
   expect(caesarCipher("mr", 4)).toMatch(/qv/);
   expect(caesarCipher("mr", -1)).toBeNull();
   expect(caesarCipher("MinE", 3)).toMatch(/PlqH/);
-  // punctuation, spaces, numbers unchanged
+  expect(caesarCipher("M.i,N? e!", 3)).toMatch("P.l,Q? h!");
 });
 
-test.todo("analyzeArray");
+test("analyzeArray", () => {
+  const object = analyzeArray([1, 8, 3, 4, 2, 6]);
+
+  expect(object.average).toBe(4);
+  expect(object.min).toBe(1);
+  expect(object.max).toBe(8);
+  expect(object.length).toBe(6);
+});
